@@ -1,0 +1,19 @@
+{
+  "name": "thorough-web-search",
+  "version": "1.0.0",
+  "description": "Procedure for requests where web-search quality decides the answer: research, fact checks, comparisons, latest information, finding sources, tools, services or sellers, and thorough or detailed searches. Also use it when results are thin, off-target or outdated, to find out why and adjust queries, mode, filters or page reading. Read it before the first search for 조사, 사실 확인, 비교, 최신 정보, 자료·도구·서비스 찾기, '있는지/없는지 알아봐', '찾아줘', '근거 찾아줘', '최신', '빠짐없이·철저히', or search requests with '자세하게' (research, look u",
+  "author": {
+    "name": "Firefox-Kit",
+    "url": "https://github.com/Firefox-Kit"
+  },
+  "homepage": "https://github.com/Firefox-Kit/thorough-web-search",
+  "repository": "https://github.com/Firefox-Kit/thorough-web-search",
+  "license": "MIT",
+  "keywords": [
+    "web search",
+    "research",
+    "fact-check",
+    "source reading",
+    "search strategy"
+  ]
+}
