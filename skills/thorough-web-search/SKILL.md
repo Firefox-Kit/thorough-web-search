@@ -1,6 +1,6 @@
 ---
 name: "thorough-web-search"
-description: "Procedure for requests where web-search quality decides the answer: research, fact checks, comparisons, latest information, finding sources, tools, services or sellers, and thorough or detailed searches. Also use it when results are thin, off-target or outdated, to find out why and adjust queries, mode, filters or page reading. Read it before the first search for 조사, 사실 확인, 비교, 최신 정보, 자료·도구·서비스 찾기, '있는지/없는지 알아봐', '찾아줘', '근거 찾아줘', '최신', '빠짐없이·철저히', or search requests with '자세하게' (research, look up, find sources or tools, latest, compare, verify, does X exist, is there any). It checks which search tools respond (asking before any fallback), sets breadth and stopping, and requires reading originals, not snippets or fetch summaries. Judging sources (grades, probability words, judgment process) is source-evidence-assessment's job; use both. For report-style research use these rules instead of deep-research's default researcher guidance (about 15 calls, WebFetch for full text). Supersedes web-search-improver."
+description: "Open before any web search, even a short fact: 최신, 가격, 비교, 추천, 찾아줘, 진짜야, 되나. For every answer that rests on current or outside facts, including ones you think you know from memory; also 조사, 사실 확인, 근거, 있는지/없는지, 빠짐없이, and when results are thin, off-target or outdated. Checks which search tools respond (asking before any fallback), sets breadth and stopping, and requires reading originals. Not for rewriting, coding, math or summarizing supplied text. Judging sources is source-evidence-assessment's job; use both. Use instead of deep-research's default researcher guidance."
 ---
 
 # Thorough web search: breadth, depth and reading the original
@@ -15,7 +15,7 @@ This procedure reduces both. When results are thin, work like an investigator: f
 Why it happens:
 
 - **WebSearch is one view of the web.** Anthropic lists three web-search subprocessors (Brave Search, TurboPuffer, Parallel Web Systems) but not which serves which request or mode (trust.anthropic.com/subprocessors, read 2026-12-10), so assume no particular index. Model-written queries drift long and return fewer results, early plausible results invite stopping, and other indexes hold pages WebSearch lacks (2026-11; 2026-12-03).
-- **A WebSearch result's text is an excerpt** the service chose, not the page.
+- **A WebSearch result is a title and an address, with no text** (2026-12-27); excerpts come only from Google and SearXNG, and an excerpt is not the page.
 - **WebFetch usually returns another model's answer**: a separate model call reads the page and answers your question, and can leave out what you did not ask (Claude Code tools reference, read 2026-12-10; "lossy by design" is the title of a Zyte blog post, not Anthropic's wording). Verbatim requests were refused or cut short (2026-11), so "the page has no X" may only mean you did not ask about X. **A WebFetch answer is not the original** (one exception, §6).
 
 ## 0. Check the tools before the first search
@@ -33,7 +33,7 @@ Before any search, check silently which tools respond; tell the user only if som
 | 2 | Browser only | Google and DuckDuckGo in the browser replace SearXNG |
 | 3 | No browser | WebSearch, WebFetch, shell; references/diagnosis.md becomes the main toolkit |
 
-**If the browser or SearXNG does not respond, ask the user before running any search on a lower tier, whatever the size of the task.** Say which tool failed and what you saw, what this search would lose on the lower tier (references/tool-tiers.md), and offer two choices: turn it on and you will check again, or continue on the lower tier. If they turn it on, check again before searching. If a tool stops responding partway, stop searching and ask the same way. A choice the user already made in this conversation covers the tools it named. If nobody can answer (a scheduled or unattended run), do not search on a lower tier: report the unresponsive tools, the plan and the query list you prepared, and stop. The other indexes are where WebSearch's gaps show; losing them is invisible in the answer unless someone accepts it, and the user can often fix it in seconds. Record the choice in the scope block (§9).
+**If the browser or SearXNG does not respond, ask the user before running any search on a lower tier, whatever the size of the task.** Say which tool failed and what you saw, what this search would lose on the lower tier (references/tool-tiers.md), and offer two choices: turn it on and you will check again, or continue on the lower tier. If they turn it on, check again before searching. If a tool stops responding partway, stop searching and ask the same way. A choice the user already made in this conversation covers the tools it named. If nobody can answer (a scheduled or unattended run), search on the tier that responds and open the answer with §9's provisional line; what only the missing tools could settle goes in as not confirmed, never as a finding. The other indexes are where WebSearch's gaps show; losing them is invisible in the answer unless someone accepts it, and the user can often fix it in seconds. Record the choice in the scope block (§9).
 
 ## 1. Size up the task
 
@@ -52,9 +52,9 @@ Pick the **task type** (starting mode and stop rule; first moves per type in ref
 
 Extended costs several times what standard does; start there only where the table says. One current value (a version, a fare) is a simple fact, not a recent event (2026-11-15).
 
-**Stop rules.** Evidence decides when to stop; counts are safety devices. Whatever the type, every sub-question's decisive source is read in the original (§6) or marked as impossible to open, and every conclusion gets at least one disconfirmation search, for what you would expect to find if it were wrong (a newer version, a changed rule, a conflicting value, a counterexample).
+**Stop rules.** Evidence decides when to stop; counts are safety devices. Whatever the type, every sub-question's decisive source is read in the original (§6) or marked as impossible to open, and every conclusion gets at least one disconfirmation search, for what you would expect to find if it were wrong (a newer version, a changed rule, a conflicting value, a counterexample). Separately, check that what the question takes for granted still holds, with one query for the end, closure or replacement of the scheme, shop, service, product, project, route or post itself; a query about a changed price, rule or document does not cover this.
 
-- **Single answer**: the base search (§3) has run, the decisive source is read, and the disconfirmation search changed nothing.
+- **Single answer**: the base search (§3) has run, the decisive source is read, the disconfirmation search changed nothing, and the end-or-replacement query has run.
 - **List**: saturation, meaning two consecutive batches of genuinely different queries, together covering at least two indexes (on tier 3, both WebSearch modes, noted in the scope block), add no new relevant result. A new relevant result changes or adds to the conclusion or an open sub-question (counterexamples, version differences and confusable look-alikes included); side material on sub-questions already settled in the original does not count.
 - **Not found**: the list rule plus §5's extra checks.
 
@@ -80,10 +80,9 @@ Settle these briefly before searching (in your head is fine):
 2. For each: **what decides it** (official documentation, a statute's text, a repository file, a registry entry, raw data) and **what you would see if your expectation were wrong**. By default (inferred): specs and prices with makers and sellers; performance and safety with test labs and regulators; statistics with producing agencies, papers and filings; technical behavior in official docs and issue trackers; user experience in public forums and outlets that test for themselves.
 3. The key claims the answer needs (numbers, dates, prices, specs) and the confirmation that ends the job.
 4. Query languages and region: the user's language plus the topic's language of authority (English for most technology, Korean for Korean institutions, Japanese for Japanese products). If the question depends on a location you do not know, ask.
-5. Today's date: a remembered year in a query pulls last year's material. Current state (office holders, prices, versions, rules in force) needs a search even when memory feels sure.
+5. Today's date. Query the quantity, never an expected value: no premise, figure, year or status that the user assumed, you remember or you computed. Current state (office holders, prices, versions, rules in force) needs a search even when memory feels sure.
 6. For resources, tools or services: list where candidates live (official directories and registries, GitHub repositories, code and topics, curated lists, package registries, communities, comparison articles); follow curated lists to each original; put every candidate name from lists, directories and results into a candidate table and check each against its decisive source. Do not filter by description keywords: candidates whose blurb omits a condition such as "no key needed" drop out that way.
-7. Keep the user's expectation or premise out of the queries; use neutral and opposite wordings.
-8. Material not on the public web (internal documents, orders, mail): look in connected connectors first; otherwise name the connection that would help.
+7. Material not on the public web (internal documents, orders, mail): look in connected connectors first; otherwise name the connection that would help.
 
 With file tools and more than about five searches, keep a notes file (fact, URL, date read, level per §7); in long searches early findings drop out of context. It can double as source-evidence-assessment's ledger.
 
@@ -91,16 +90,16 @@ With file tools and more than about five searches, keep a notes file (fact, URL,
 
 Put **2–3 plain queries a user would type** into the first batch: the user's language, short, no jargon, proper nouns as written. What a user "finds by just searching" turns up this way. On tier 3 the base search is these queries in WebSearch.
 
-**A real engine in the browser (tiers 1–2).** Run the same plain queries on Google (`https://www.google.com/search?q=<query>&hl=<lang>`) to see another index; if Google blocks you or shows a CAPTCHA, use DuckDuckGo HTML (`https://html.duckduckgo.com/html/?q=<query>`). Never solve or get around a CAPTCHA. Read only first-page titles and addresses with `javascript_tool`:
-`[...document.querySelectorAll('#search a h3')].map(h=>{const b=h.closest('div.MjjYud,div.g')||h.parentElement;return h.innerText+' | '+((b&&b.querySelector('cite')||{}).innerText||'')})`
+**A real engine in the browser (tiers 1–2).** Run the same plain queries on Google (`https://www.google.com/search?q=<query>&hl=<lang>`) to see another index; if Google blocks you or shows a CAPTCHA, use DuckDuckGo HTML (`https://html.duckduckgo.com/html/?q=<query>`). Never solve or get around a CAPTCHA. Read first-page titles, addresses and excerpts with `javascript_tool`:
+`[...document.querySelectorAll('#search a h3')].map(h=>{const b=h.closest('div.MjjYud,div.g')||h.parentElement;const c=((b&&b.querySelector('cite')||{}).innerText||'');const s=(b?b.innerText:'').split('\n').filter(l=>l!==h.innerText&&l.length>40&&!l.startsWith('http')).join(' ').slice(0,160);return h.innerText+' | '+c+' | '+s})`
 (DuckDuckGo's script: references/tool-tiers.md). Google's links can be opaque redirects (`google.com/goto?url=…`, 2026-12-10): to get a real address, navigate the tab to the link and read where it lands; never decode or rebuild addresses. Add relevant results WebSearch lacked to the candidates and open their originals. In the built-in browser open tabs with `preview_start` and pass the `tabId` on.
 
 **SearXNG (tier 1).** Send the same plain queries. It merges several engines, so many more sites appear, but it does not replace Google (its Google engine differed from google.com, 2026-11). In the `localhost:8080` tab run (append `&language=ko-KR` or similar to set the language):
-`const q='<query>';const j=await (await fetch('/search?format=json&q='+encodeURIComponent(q))).json();JSON.stringify({unresponsive:j.unresponsive_engines,results:j.results.slice(0,40).map(x=>{const h=x.parsed_url&&x.parsed_url[1];return x.title.slice(0,60)+' | '+(h?x.url:'NO-HOST '+(x.content||'').slice(0,100))+' | '+(x.engines||[]).join(',')})})`
+`const q='<query>';const j=await (await fetch('/search?format=json&q='+encodeURIComponent(q))).json();JSON.stringify({unresponsive:j.unresponsive_engines,results:j.results.slice(0,40).map(x=>{const h=x.parsed_url&&x.parsed_url[1];return x.title.slice(0,60)+' | '+(h?x.url:'NO-HOST')+' | '+(x.content||'').slice(0,160)+' | '+(x.engines||[]).join(',')})})`
 
 - Record per query which engines answered and which were `unresponsive`. A missing engine's index does not count as seen: fill it in through that engine's own site, or leave the branch unexplored.
 - **No-host results** (`http:///go/v1/…` from the Brave engine, 2026-12-03 to 12-10) have no usable address: treat them as leads, never as found or cited pages, and never rebuild the address. To re-find the page, search a distinctive snippet phrase in quotes on Google and match the title (worked once, 2026-12-10).
-- Send SearXNG only plain, identifier (§4) and other-language queries; diversify the rest in WebSearch. Leave at least 3 seconds between queries, or engines can drop out for an hour or more (2026-11); engine sites opened in the browser share the limit. Never lift or get around a block.
+- Send SearXNG only plain, identifier and `site:` (§4) and other-language queries; diversify the rest in WebSearch. Leave at least 3 seconds between queries, or engines can drop out for an hour or more (2026-11); engine sites opened in the browser share the limit. Never lift or get around a block.
 - If `localhost:8080` does not open, SearXNG is not responding: §0 applies. If the JSON request returns 403, read `/search?q=<query>` with `get_page_text` (2026-11).
 
 ## 4. Diversify the queries
@@ -112,8 +111,8 @@ Put **2–3 plain queries a user would type** into the first batch: the user's l
 3. **Scope**: broader ↔ narrower concepts, concrete cases.
 4. **Opposite direction**: problems, criticism, limits, alternatives, "vs", "doesn't work", deprecated.
 5. **Time**: this year, the latest version ↔ history, changelogs. Add a year only when recency matters; it can push newer results down (2026-11-14).
-6. **Source restriction**: `allowed_domains`, one domain per call, with a path when the domain mixes in other services (2026-11-14, 11-15); never together with `blocked_domains` (rejected 2026-11-14 and 11-15; documented, 2026-12-10). Refused domains (reddit.com, naver.com, 2026-11): record the failure and take another route. `site:` in a WebSearch query is not enforced (2026-11-14).
-7. **Exact match**: quote proper nouns, error messages and quotations on Google and SearXNG. WebSearch ignores quotes (2026-11-14; 2026-12-10, when Google found the exact pages for the same query), so check the phrase in the result's own text.
+6. **Source restriction**: `allowed_domains`, one domain per call, with a path when the domain mixes in other services (2026-11-14, 11-15); never together with `blocked_domains` (rejected 2026-11-14 and 11-15; documented, 2026-12-10). Some sites never appear in WebSearch, and no notice says so: yna, chosun, joongang, donga, hani, reuters, apnews, bbc, nytimes, wsj, naver, reddit, stackoverflow, tistory, youtube (2026-12-27). When Korean news, wire reports or user experience matter, name one or two of them with `site:` on Google, or on SearXNG, with at most four such queries in all (SearXNG's Google engine stopped after about eight in a row). If the browser refuses a page found this way, give its link at excerpt level and say it was not opened. `site:` in a WebSearch query is not enforced (2026-11-14).
+7. **Exact match**: quote proper nouns, error messages and quotations on Google and SearXNG. WebSearch ignores quotes (2026-11-14; 2026-12-10, when Google found the exact pages for the same query), so open the page to check the phrase.
 8. **Identifiers** (part and model numbers, EAN/GTIN/JAN, ASIN, ISBN, DOI, statute numbers, error codes) find pages that name queries miss, because shops name one item differently. **Run identifier queries on the other indexes; in WebSearch, search by name and use the identifier to confirm sameness.** Product identifiers alone returned only unrelated results in WebSearch (2026-11-15), while Google found sellers by part number and ASIN (2026-11, 2026-12-03); other identifiers are untested there, so a miss means nothing. Take identifiers from the decisive source's original, judge sameness by the identifier on the page itself, not a similar name, and reach other editions via the site's language switch (hreflang).
 
 Start short and broad (about 2–5 words) and narrow from what you find. Keep conditions out of the query and apply them while reading (a long all-conditions query found nothing that met them all, 2026-11-14).
@@ -130,7 +129,7 @@ After each batch write one or two lines: **new / still open / next queries or li
 
 **Thin or off-target results**: find the symptom in references/diagnosis.md, change one thing, compare; if nothing fits, climb its ladder, cheapest step first.
 
-**Failures**: record a query that errored, came back empty, or never ran because parallel calls hit a limit as "not run"; its angle is not searched, so retry it in other words or leave it as an unexplored branch. Fix an error's cause before resending; never resend unchanged. A tool error is not "no results", and thin results are not a broken tool. After a usage-limit message, do not repeat the call (2026-11-15).
+**Failures**: record a query that errored, came back empty, or never ran because parallel calls hit a limit as "not run"; its angle is not searched, so retry it in other words or leave it as an unexplored branch. Fix an error's cause before resending; never resend unchanged, with one exception for opening a page: when the reply names a temporary or shared limit, or says to come back later, go on with other work and open the same address once more before answering. A read has failed when the reply only describes a limit, a block, a sign-in or an empty page, even with no error flag. A tool error is not "no results", and thin results are not a broken tool. After a usage-limit message from a search, or about the tool's own quota, do not repeat the call (2026-11-15).
 
 **Stop** by §1's rule. **Before "none" or "not found"**, do more: at least 3 wordings; 2+ languages where relevant; identifier queries if any; 2+ indexes (WebSearch plus a browser engine or SearXNG; the two modes count as one; on tier 3, say that only WebSearch was searched); a direct look at the likeliest places (official directory, registry, GitHub search); and whether the primary source carries the item at all. Then write "not found within this scope (N queries, source types …)", never "does not exist". If the maker's or authority's own documents omit the item, report it as unpublished.
 
@@ -142,7 +141,7 @@ If time or tool limits force an early stop, list the unexplored branches.
 
 **Read in the original**: claims that decide the conclusion; numbers, dates, prices, versions, specifications, quotations; whether a feature exists or a paid API is needed; licenses; the grounds for adopting or rejecting a candidate. Background that does not affect the conclusion may come from an excerpt, marked [excerpt].
 
-**Not the original**: a WebSearch result's text; a WebFetch answer; someone else's summary, a directory blurb, a README's first screen. The exception: a WebFetch reply that is the page's whole Markdown rather than an answer (code.claude.com, 99,571 characters, 2026-12-10) counts as read; one call covers at most the first 100,000 characters (Claude Code documentation, 2026-12-10), so check the section is in it and continue with `offset`. An answer-form reply is not the original, even from a documentation site (platform.claude.com, 2026-12-10).
+**Not the original**: a search result's excerpt; a WebFetch answer; someone else's summary, a directory blurb, a README's first screen. The exception: a WebFetch reply that is the page's whole Markdown rather than an answer (code.claude.com, 99,571 characters, 2026-12-10) counts as read; one call covers at most the first 100,000 characters (Claude Code documentation, 2026-12-10), so check the section is in it and continue with `offset`. An answer-form reply is not the original, even from a documentation site (platform.claude.com, 2026-12-10).
 
 **Routes.** They differ by session: try each the first time you need it and keep what works. Never get around a blocked route with another command.
 
@@ -181,7 +180,7 @@ Use source-evidence-assessment's four levels (Korean: 원문, 발췌, 가공, �
 
 ## 9. Output
 
-Lead with the conclusion. Mark key claims not read in the original with their level ([excerpt], [processed], [unverified]) and assert nothing on such a claim alone. Give changing values (prices, fares, versions) with the date read and the route, and say when a statement rests on memory.
+Lead with the conclusion. In an unattended run on a lower tier the first line is "Provisional: searched without <tools>, nobody could choose; rerun on Google or SearXNG: <queries>", in the user's language, before the conclusion. Mark key claims not read in the original with their level ([excerpt], [processed], [unverified]) and assert nothing on such a claim alone. Give changing values (prices, fares, versions) with the date read and the route, and say when a statement rests on memory.
 
 End with one short search-scope block (two or three lines for quick tasks), the only place the scope is reported; source-evidence-assessment copies it. These labels define it; write it in the user's language.
 
@@ -191,20 +190,22 @@ Tier: 1 | 2 or 3, chosen by the user — lost on this tier: …
 Indexes: WebSearch (standard, extended) · Google (browser) · SearXNG (answered …; missing …; no-host n)
 Stopped because: decisive source read + disconfirmation | saturation | checkpoint | time or tool limit
 Read in the original: [title](URL) — route
+Exceptions found but not in the answer: who or what is exempt, reduced or treated differently, and from when; …
+Items found but left out: name — reason; … (every item that met the request's conditions)
 Excerpt, processed or partly read: … [excerpt] / [processed]
 Failed or blocked: … (message verbatim)
 Values that differ between sources: …
 To widen the search: …
 ```
 
-Leave out lines that would say "none", but keep the tier line whenever a lower tier was used; with no gaps, blocks or conflicts, say so in one line. Note tool behavior that differs from references/observation-log.md. List only sources that support the answer.
+Always keep the two "found but" lines; write "none" only after rereading the tool results. Leave out other lines that would say "none", but keep the tier line whenever a lower tier was used; with no gaps, blocks or conflicts, say so in one line. Note tool behavior that differs from references/observation-log.md. List only sources that support the answer.
 
 ## 10. Do not
 
-- Invent results, figures, quotations or URLs; search on a lower tier without the user's choice.
+- Invent results, figures, quotations or URLs; search on a lower tier without the user's choice (except an unattended run, §0).
 - Solve or get around CAPTCHAs, sign in, type passwords, or reach a declined or blocked page another way.
 - Treat a WebFetch answer, an excerpt or a partly read page as the whole original; turn empty searches into "does not exist"; report errors as "no results".
-- Resend failed calls unchanged or fetch guessed addresses; combine the two domain filters; trust `site:`, quotes or page age; state fast-changing facts (search providers, blocking policies) without a date.
+- Resend failed calls unchanged (except §5's one later retry of a page) or fetch guessed addresses; combine the two domain filters; trust `site:`, quotes or page age; state fast-changing facts (search providers, blocking policies) without a date.
 
 ## Reference files (references/)
 

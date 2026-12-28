@@ -4,11 +4,12 @@ A plugin for requests whose answer depends on web search results. It keeps Claud
 
 ## What it does
 
-- It is used for requests where search quality decides the answer: research, fact checks, comparisons, the latest information, and finding sources, tools, services or sellers.
-- Before searching, it checks which tools respond (browser, SearXNG, WebSearch, WebFetch, shell). If a tool is missing, it asks the user before searching with fewer tools.
+- It is meant to open before any web search, short facts included, and matters most where search quality decides the answer: research, fact checks, comparisons, the latest information, and finding sources, tools, services or sellers.
+- Before searching, it checks which tools respond (browser, SearXNG, WebSearch, WebFetch, shell). If a tool is missing, it asks the user before searching with fewer tools; in a scheduled run with nobody to answer, it searches with the tools that respond and says in the first line that the answer is provisional.
 - It sets how widely to search and when to stop according to the type and size of the task, and varies queries by wording, language, scope, opposite direction, time, source, exact match and identifiers.
 - It writes queries in the user's language and in the language that carries authority for the topic, so it works with English and Korean requests alike.
-- It reads the original for claims that decide the conclusion, marks each key claim with one of four verification levels (read, excerpt, processed, unverified), and ends the answer with a search-scope block.
+- It checks whether the thing asked about has ended, moved or been replaced before answering.
+- It reads the original for claims that decide the conclusion, marks each key claim with one of four verification levels (read, excerpt, processed, unverified), and ends the answer with a search-scope block that also lists exceptions and items it found but left out.
 
 ## Contents
 
@@ -25,7 +26,7 @@ The plugin has no hooks, MCP servers, command files or agents.
 - **Helpful**: a browser (the built-in browser in the Claude desktop app, or Claude in Chrome), a page-reading tool (WebFetch) and a shell.
 - **Optional**: SearXNG running on your computer (`http://localhost:8080`), which shows results from several search engines at once.
 
-When a tool is missing, the skill says what coverage is lost and asks whether to continue.
+When a tool is missing, the skill says what coverage is lost and asks whether to continue (except in a scheduled run, see above).
 
 ## Installation
 

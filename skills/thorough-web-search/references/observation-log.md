@@ -82,6 +82,23 @@ Built-in browser (2026-11-14 to 15):
 - Workspace shell: raw.githubusercontent.com, pypi.org and registry.npmjs.org reachable; trust.anthropic.com, code.claude.com, ftc.gov and google.com refused by the workspace proxy (HTTP 403).
 - Session instructions again said to start prices and availability, recent events, niche facts and multi-step research on extended.
 
+### 2026-12-27 (Claude app cloud session, linked to the desktop app)
+
+- WebSearch results were titles and addresses only, with no text.
+- `allowed_domains` refused some sites with an error; tistory and youtube were missing without one. None of the 82 links from 6 searches was on a refused site, and nothing in the results said so. The sites are listed in SKILL.md §4.
+- `site:` searches on Google and SearXNG found pages on nine of those sites (2 to 20 each). Of the seven opened in the built-in browser, Reuters and Tistory opened, Yonhap, Chosun and the New York Times needed the user's own request, and Naver blogs and Reddit were blocked.
+- SearXNG's Google engine stopped after about eight `site:` queries in a row.
+
+### 2026-12-27 and 12-28 (tests behind version 1.1.0)
+
+Small tests on one model, mostly on made-up pages with known answers: evidence for these wordings, not a measure of the skill's general effect.
+
+- An instruction was followed more often as an output line or a stop condition than as a plain rule: exceptions found but left out were named in 1 of 5 answers with a rule and 5 of 5 with an output line (0 of 5 with neither); putting exceptions and items on one line lost the exceptions again once other edits were added.
+- A query for the end or replacement of the thing asked about: 12 of 43 answers noticed the change before, 39 of 39 once the stop rule required it.
+- Opening a page once more after a temporary limit: 8 of 18 answers had the current value before, 6 of 6 after. One run of three then also resent a search that had hit a limit, so the rule now covers pages only.
+- Unattended runs without a browser: none searched before; all searched after, and the first line marked the answer as provisional.
+- Tested without a clear gain, so not added: a search budget per subagent, a line telling Claude to reopen the skill after compaction, a rule to check each citation again, and an archive.org route (the built-in browser opens it only at the user's request).
+
 ## C. Cases (2026-11-14 and 2026-11-15)
 
 - 2026-11-14, a Korean city's public-transit adult base fare: 0 operator pages in 4 unfiltered searches, 7 with the operator's domain in `allowed_domains`. The first line of the top snippet was a different fare category. In the English search the operator's official English page showed an old value. Extended included one post with a wrong value.

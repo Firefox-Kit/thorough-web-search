@@ -57,7 +57,7 @@ The diagnostic toolkit in diagnosis.md becomes the main tool:
 2. Search official and specialist domains one per call in `allowed_domains`, with a path where needed.
 3. Switch language: the local language with the place name; the home language of the brand or institution (on 2026-11-15 an extended search in a brand's home language returned 10 addresses not seen before).
 4. Send 2–3 queries with different angles at once.
-5. Read pages with WebFetch extraction prompts (diagnosis.md section 7); continue with `offset`; mark values [processed]; check each key value once more in an independent source or excerpt.
+5. Read pages with WebFetch extraction prompts (diagnosis.md section 7); continue with `offset`; mark values [processed]; check each key value once more in an independent source.
 6. Use the shell for GitHub, raw files and package registries as usual; whole-page Markdown from documentation sites still counts as read.
 7. Climb the ladder in diagnosis.md, skipping the browser step.
 
@@ -66,7 +66,7 @@ State these limits in the scope block: "not found" covers WebSearch's index only
 ## 6. Partway failures and unattended runs
 
 - **Partway**: if a tool stops responding mid-task, stop searching and ask as in section 2, saying what has been done so far. A choice the user already made in this conversation covers the tools it named.
-- **Unattended** (a scheduled run, or nobody to answer): do not search on a lower tier. Report which tools did not respond and what you saw; the plan (sub-questions, decisive sources); the query list ready to run, grouped by index; what was done before the failure; then stop.
+- **Unattended** (a scheduled run, or nobody to answer): search on the tier that responds. The answer opens with the provisional line of SKILL.md §9, which names the missing tools and the queries to rerun; what only the missing tools could settle is reported as not confirmed.
 
 ## 7. Route commands
 
