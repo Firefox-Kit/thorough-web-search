@@ -99,8 +99,14 @@ Put **2–3 plain queries a user would type** into the first batch: the user's l
 
 - Record per query which engines answered and which were `unresponsive`. A missing engine's index does not count as seen: fill it in through that engine's own site, or leave the branch unexplored.
 - **No-host results** (`http:///go/v1/…` from the Brave engine, 2026-12-03 to 12-10) have no usable address: treat them as leads, never as found or cited pages, and never rebuild the address. To re-find the page, search a distinctive snippet phrase in quotes on Google and match the title (worked once, 2026-12-10).
-- Send SearXNG only plain, identifier and `site:` (§4) and other-language queries; diversify the rest in WebSearch. Leave at least 3 seconds between queries, or engines can drop out for an hour or more (2026-11); engine sites opened in the browser share the limit. Never lift or get around a block.
+- Send SearXNG only plain, identifier, quoted and `site:` (§4) and other-language queries, and the steps past page 1 (below); diversify the rest in WebSearch. Leave at least 3 seconds between queries, or engines can drop out for an hour or more (2026-11); engine sites opened in the browser share the limit. Never lift or get around a block.
 - If `localhost:8080` does not open, SearXNG is not responding: §0 applies. If the JSON request returns 403, read `/search?q=<query>` with `get_page_text` (2026-11).
+
+**Sites WebSearch leaves out (tiers 1–2).** WebSearch shows nothing from many news publishers in several countries or from some large platforms (Naver, Reddit and Stack Overflow among them; checked 2026-12), and no notice says so. They are too many to list and they change, so look past page 1 of the other indexes instead of guessing names. When news, a developer error or user experience decides the answer and page 1 on Google and SearXNG has not settled it, take the plain query that came closest and run these in order until one settles it:
+
+1. **Page 2**: `&pageno=2` on SearXNG, `&start=10` on Google.
+2. **News only**: SearXNG's news category, `&categories=news`.
+3. **Without the sites already seen**: add `-site:<host>` for the first six hosts of page 1, on Google, or on SearXNG while its Google engine answers.
 
 ## 4. Diversify the queries
 
@@ -111,7 +117,7 @@ Put **2–3 plain queries a user would type** into the first batch: the user's l
 3. **Scope**: broader ↔ narrower concepts, concrete cases.
 4. **Opposite direction**: problems, criticism, limits, alternatives, "vs", "doesn't work", deprecated.
 5. **Time**: this year, the latest version ↔ history, changelogs. Add a year only when recency matters; it can push newer results down (2026-11-14).
-6. **Source restriction**: `allowed_domains`, one domain per call, with a path when the domain mixes in other services (2026-11-14, 11-15); never together with `blocked_domains` (rejected 2026-11-14 and 11-15; documented, 2026-12-10). Some sites never appear in WebSearch, and no notice says so: yna, chosun, joongang, donga, hani, reuters, apnews, bbc, nytimes, wsj, naver, reddit, stackoverflow, tistory (2026-12-27); youtube appears only when named in `allowed_domains` (2026-12-29). When Korean news, wire reports or user experience matter, name one or two of them with `site:` on Google, or on SearXNG, with at most four such queries in all (SearXNG's Google engine stopped after about eight in a row). If the browser refuses a page found this way, give its link at excerpt level and say it was not opened. `site:` in a WebSearch query is not enforced (2026-11-14).
+6. **Source restriction**: `allowed_domains`, one domain per call, with a path when the domain mixes in other services (2026-11-14, 11-15); never together with `blocked_domains` (rejected 2026-11-14 and 11-15; documented, 2026-12-10). YouTube appears only when named in `allowed_domains` (2026-12-29). For a site the user named that this filter refuses, use `site:` on Google or SearXNG (tiers 1–2); in a WebSearch query `site:` is not enforced (2026-11-14).
 7. **Exact match**: quote proper nouns, error messages and quotations on Google and SearXNG. WebSearch ignores quotes (2026-11-14; 2026-12-10, when Google found the exact pages for the same query), so open the page to check the phrase.
 8. **Identifiers** (part and model numbers, EAN/GTIN/JAN, ASIN, ISBN, DOI, statute numbers, error codes) find pages that name queries miss, because shops name one item differently. **Run identifier queries on the other indexes; in WebSearch, search by name and use the identifier to confirm sameness.** Product identifiers alone returned only unrelated results in WebSearch (2026-11-15), while Google found sellers by part number and ASIN (2026-11, 2026-12-03); other identifiers are untested there, so a miss means nothing. Take identifiers from the decisive source's original, judge sameness by the identifier on the page itself, not a similar name, and reach other editions via the site's language switch (hreflang).
 
@@ -131,7 +137,7 @@ After each batch write one or two lines: **new / still open / next queries or li
 
 **Failures**: record a query that errored, came back empty, or never ran because parallel calls hit a limit as "not run"; its angle is not searched, so retry it in other words or leave it as an unexplored branch. Fix an error's cause before resending; never resend unchanged, with one exception for opening a page: when the reply names a temporary or shared limit, or says to come back later, go on with other work and open the same address once more before answering. A read has failed when the reply only describes a limit, a block, a sign-in or an empty page, even with no error flag. A tool error is not "no results", and thin results are not a broken tool. After a usage-limit message from a search, or about the tool's own quota, do not repeat the call (2026-11-15).
 
-**Stop** by §1's rule. **Before "none" or "not found"**, do more: at least 3 wordings; 2+ languages where relevant; identifier queries if any; 2+ indexes (WebSearch plus a browser engine or SearXNG; the two modes count as one; on tier 3, say that only WebSearch was searched); a direct look at the likeliest places (official directory, registry, GitHub search); and whether the primary source carries the item at all. Then write "not found within this scope (N queries, source types …)", never "does not exist". If the maker's or authority's own documents omit the item, report it as unpublished.
+**Stop** by §1's rule. **Before "none" or "not found"**, do more: at least 3 wordings; 2+ languages where relevant; identifier queries if any; the §3 steps past page 1 that fit the question (tiers 1–2); 2+ indexes (WebSearch plus a browser engine or SearXNG; the two modes count as one; on tier 3, say that only WebSearch was searched); a direct look at the likeliest places (official directory, registry, GitHub search); and whether the primary source carries the item at all. Then write "not found within this scope (N queries, source types …)", never "does not exist". If the maker's or authority's own documents omit the item, report it as unpublished.
 
 Two different adjustments in a row that bring nothing new count as two empty batches; without this you search forever on questions with no answer, while one adjustment misses findable things. "Two" is a default, not an evidence-based number.
 
@@ -153,7 +159,7 @@ If time or tool limits force an early stop, list the unexplored branches.
 | PDF | Shell if the host is reachable; else WebFetch extraction [processed]; ask the user for a decisive PDF (browser text tools returned nothing, 2026-12-10) |
 | Everything failed, or tier 3 | WebFetch with a narrow extraction prompt: [processed]; "not mentioned" is not absence |
 
-The shell usually reaches only GitHub raw and package registries: if `curl` is refused for a site, do not retry it by shell; use the browser (tiers 1–2) or WebFetch (tier 3). If WebFetch hits a usage limit, do not conclude from snippets; open originals another way. If a tool declines a page or a site blocks it (block page, login wall, CAPTCHA, a declined site approval), do not reach it another way: record it, and use another source or ask the user to open it.
+The shell usually reaches only GitHub raw and package registries: if `curl` is refused for a site, do not retry it by shell; use the browser (tiers 1–2) or WebFetch (tier 3). If WebFetch hits a usage limit, do not conclude from snippets; open originals another way. If a tool declines a page or a site blocks it (block page, login wall, CAPTCHA, a declined site approval), do not reach it another way: record it, and use another source or ask the user to open it. For a refused news story, search its headline in WebSearch: another outlet's own report, or a portal or partner paper that credits the story, often opens; cite the page you read.
 
 **WebFetch** is the last route in tiers 1–2 and the main route in tier 3. Fetch addresses exactly as they appeared (a recalled or edited address may be rejected; never retry it), and follow a reported cross-host redirect with a new call. Ask for extraction, not a summary: name the items, ask for sentences verbatim with their section, and add "if it is not there, write 'none'" (a summary prompt returned 6 of 16 prices, an extraction prompt all 16, 2026-11-14). The reply is processed even when you asked for verbatim text: never quote its wording as the page's, and cite the address you called. Continue from the offset after a partial-coverage note ("none" there covers only that span), treat a "stored copy" note as possibly older content (2026-12-10), record errors verbatim without guessing their cause, and in tier 3 check each key value once more in an independent source. Prompts and details: references/diagnosis.md.
 
@@ -187,7 +193,7 @@ End with one short search-scope block (two or three lines for quick tasks), the 
 ```
 Search scope: N distinct queries (M calls, failed included) · languages … · source types …
 Tier: 1 | 2 or 3, chosen by the user — lost on this tier: …
-Indexes: WebSearch (standard, extended) · Google (browser) · SearXNG (answered …; missing …; no-host n)
+Indexes: WebSearch (standard, extended) · Google (browser) · SearXNG (answered …; missing …; no-host n) · past page 1, if run: which steps, and what each added
 Stopped because: decisive source read + disconfirmation | saturation | checkpoint | time or tool limit
 Read in the original: [title](URL) — route
 Exceptions found but not in the answer: who or what is exempt, reduced or treated differently, and from when; …
@@ -205,7 +211,7 @@ Always keep the two "found but" lines; write "none" only after rereading the too
 - Invent results, figures, quotations or URLs; search on a lower tier without the user's choice (except an unattended run, §0).
 - Solve or get around CAPTCHAs, sign in, type passwords, or reach a declined or blocked page another way.
 - Treat a WebFetch answer, an excerpt or a partly read page as the whole original; turn empty searches into "does not exist"; report errors as "no results".
-- Resend failed calls unchanged (except §5's one later retry of a page) or fetch guessed addresses; combine the two domain filters; trust `site:`, quotes or page age; state fast-changing facts (search providers, blocking policies) without a date.
+- Resend failed calls unchanged (except §5's one later retry of a page) or fetch guessed addresses; combine the two domain filters; trust `site:` or quotes in WebSearch, or page age anywhere; state fast-changing facts (search providers, blocking policies) without a date.
 
 ## Reference files (references/)
 

@@ -59,8 +59,8 @@ Eight causes, often several at once.
 | "Near me" returns the wrong area | No location | Put the place in the query; ask the user if it is unknown |
 | Old articles and values mixed in, or dates unclear | Stale articles, caches, wrong date labels | Extended for recent matters; take dates from the page body, not page age or a year in the title |
 | Only rankings and buy links | Affiliate and SEO pieces on top | Search maker, test-lab and specialist domains one at a time; use ranking pieces only for candidate names |
-| No user experience or community views | Platforms behind a login, or not reached by search | Say so; use public forums and outlets that run their own tests; if the user is signed in to the platform in a browser, read that screen only with their consent |
-| One site never appears | It may block search bots | Do not assert the cause; if it is on SKILL.md §4's list, search it with `site:` on Google or SearXNG (tiers 1–2); otherwise use press releases or secondary sources; state the limit |
+| No user experience or community views | Platforms behind a login, or not reached by search | Take SKILL.md §3's page 2 and the search without the sites already seen (tiers 1–2); if they bring nothing, say so; use public forums and outlets that run their own tests; if the user is signed in to the platform in a browser, read that screen only with their consent |
+| One site never appears | It may block search bots | Do not assert the cause; take the steps past page 1 in SKILL.md §3, or, when the user named the site, search it with `site:` on Google or SearXNG (tiers 1–2); otherwise use press releases or secondary sources; state the limit |
 | A search call ends in an error | Both filters together, a refused domain, query length | Read the message and fix that cause; do not resend the call unchanged |
 | `site:` or quotes return unrelated results in WebSearch | Operators not applied | Restrict with `allowed_domains`; use quotes on Google or SearXNG instead; open the page to check the phrase |
 | Repeated searches return the same results | Rewording only | Build the next query from new terms, proper nouns or model names in the latest results; change the language or the mode |
@@ -90,7 +90,7 @@ If no remedy is obvious, go down one step at a time, cheapest first.
 5. Search official and specialist domains one at a time in `allowed_domains`.
 6. Switch mode once, standard to extended or the reverse (they barely overlap, 2026-11-14).
 7. Send 2–3 queries with different angles at once.
-8. Other indexes: Google or DuckDuckGo in the browser, SearXNG (tiers 1–2; already part of the base search there, so aim them at the specific gap). Skip on tier 3.
+8. Other indexes: Google or DuckDuckGo in the browser, SearXNG (tiers 1–2; already part of the base search there, so aim them at the specific gap and go past page 1 as in SKILL.md §3). Skip on tier 3.
 9. If still short, stop and report what was and was not found.
 
 ## 7. WebFetch rules and prompts

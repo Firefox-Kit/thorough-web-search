@@ -85,7 +85,7 @@ Built-in browser (2026-11-14 to 15):
 ### 2026-12-27 (Claude app cloud session, linked to the desktop app)
 
 - WebSearch results were titles and addresses only, with no text.
-- `allowed_domains` refused some sites with an error; tistory returned nothing without one. None of the 82 links from 6 searches was on a refused site, and nothing in the results said so. The sites are listed in SKILL.md §4.
+- `allowed_domains` refused some sites with an error; tistory returned nothing without one. None of the 82 links from 6 searches was on a refused site, and nothing in the results said so. Refused or empty: yna, chosun, joongang, donga, hani, reuters, apnews, bbc, nytimes, wsj, naver, reddit, stackoverflow, tistory.
 - `site:` searches on Google and SearXNG found pages on nine of those sites (2 to 20 each). Of the seven opened in the built-in browser, Reuters and Tistory opened, Yonhap, Chosun and the New York Times needed the user's own request, and Naver blogs and Reddit were blocked.
 - SearXNG's Google engine stopped after about eight `site:` queries in a row.
 
@@ -96,7 +96,15 @@ Built-in browser (2026-11-14 to 15):
 - The Korean newspapers, AP and BBC were not checked: the built-in browser opens them only at the user's request. That they block for the same reason is an inference.
 - YouTube is not refused. It appeared in none of 259 searches without a domain filter, but both searches limited to youtube.com returned 10 pages each, so its absence is a matter of ranking.
 
-### 2026-12-27 and 12-28 (tests behind version 1.1.0)
+### 2026-12-29 (why SKILL.md §3 looks past page 1 instead of listing sites)
+
+- `allowed_domains` with 40 more sites: 6 refused, all press (ft, mk, kbs, theguardian, economist, asahi). Merged with two public records of the same error (ossama.is/writing/search, 2026-04-29; mdegans/agora-agents pull request 380, 2026-11-18), the list has 72 addresses, 63 of them press. Those found only in the records were not retested, and one of them, forbes.com, did appear in a WebSearch result on 2026-12-27.
+- Thirteen plain queries on SearXNG in two rounds, counting refused outlets that page 1 had not shown. Page 2 added some in 11 of 13 (all nine news queries, two of the four on developer errors and user experience), the news category in 5 of 8, the search without the first six hosts in 6 of 8. Each found outlets the others had missed. Page 1 already showed at least one such outlet for most queries.
+- The Q&A category added no new site in 2 of 2 developer errors, because page 1 already showed Stack Overflow, so SKILL.md leaves it out.
+- Three searches without the first six hosts ran while SearXNG's Google engine was unresponsive: two brought nothing, the third still found the New York Times. One of the two, repeated on Google, showed two Tistory pages that page 1 had lacked.
+- Headlines of 10 articles from outlets that WebSearch leaves out, searched in WebSearch: 8 led to another outlet's report of the same event or a credited copy (Reuters text in The Star, AP text at PBS, Yonhap on Daum). The six of these that were opened all loaded. One exclusive had no other report, and one turned up only as a community repost, which does not count. Two more WebSearch links (AOL, ABC News) led to missing pages.
+
+### 2026-12-27 to 12-29 (tests behind version 1.1.0)
 
 Small tests on one model, mostly on made-up pages with known answers: evidence for these wordings, not a measure of the skill's general effect.
 
@@ -104,6 +112,8 @@ Small tests on one model, mostly on made-up pages with known answers: evidence f
 - A query for the end or replacement of the thing asked about: 12 of 43 answers noticed the change before, 39 of 39 once the stop rule required it.
 - Opening a page once more after a temporary limit: 8 of 18 answers had the current value before, 6 of 6 after. One run of three then also resent a search that had hit a limit, so the rule now covers pages only.
 - Unattended runs without a browser: none searched before; all searched after, and the first line marked the answer as provisional.
+- Steps past page 1 against the earlier draft's list of 14 sites (2026-12-29). Seven questions written for this change, with the answer on page 2 or 3 or on a page the browser refused: found in 3 of 35 runs with the list, 34 of 35 with the steps, at 10.5 and 11.9 searches per run. Three questions whose answer sat on a listed site: 9 of 9 with both. Three questions that page 1 settles: 5.2 searches with both.
+- The place of a rule matters. The headline search for a refused news page, written as a paragraph of its own in SKILL.md §3, cut the runs that opened an archived copy of a changed or deleted page from 18 of 24 to 9 of 24; as one sentence in §6 it kept its effect and left them at 21 of 24.
 - Tested without a clear gain, so not added: a search budget per subagent, a line telling Claude to reopen the skill after compaction, a rule to check each citation again, and an archive.org route (the built-in browser opens it only at the user's request).
 
 ## C. Cases (2026-11-14 and 2026-11-15)

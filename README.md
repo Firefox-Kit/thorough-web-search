@@ -8,6 +8,7 @@ A plugin for requests whose answer depends on web search results. It keeps Claud
 - Before searching, it checks which tools respond (browser, SearXNG, WebSearch, WebFetch, shell). If a tool is missing, it asks the user before searching with fewer tools; in a scheduled run with nobody to answer, it searches with the tools that respond and says in the first line that the answer is provisional.
 - It sets how widely to search and when to stop according to the type and size of the task, and varies queries by wording, language, scope, opposite direction, time, source, exact match and identifiers.
 - It writes queries in the user's language and in the language that carries authority for the topic, so it works with English and Korean requests alike.
+- When the first pages do not settle a question about news, a developer error or user experience, it looks past them on Google and SearXNG, because WebSearch leaves out many news sites and some large platforms without saying so.
 - It checks whether the thing asked about has ended, moved or been replaced before answering.
 - It reads the original for claims that decide the conclusion, marks each key claim with one of four verification levels (read, excerpt, processed, unverified), and ends the answer with a search-scope block that also lists exceptions and items it found but left out.
 

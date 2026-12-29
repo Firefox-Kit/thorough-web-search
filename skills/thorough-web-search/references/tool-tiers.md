@@ -38,13 +38,14 @@ After the answer: on (a), check again; if it still fails, say what you saw and a
 | Tier | Available | Lost | Scope-block line (define in English, write in the user's language) |
 |---|---|---|---|
 | 1 | Browser, SearXNG, WebSearch, WebFetch, shell | — | "Tier: 1" |
-| 2 | Browser, WebSearch, WebFetch, shell | Several engines in one request (Brave and others you would not open one by one); the per-engine answered/missing record; one index fewer toward the "not found" rule | "Tier: 2 (SearXNG did not respond; continued at the user's choice) — lost: multi-engine results" |
-| 3 | WebSearch, WebFetch, shell | Every index besides WebSearch's; identifier search on other indexes; page text for most sites (values become processed); JavaScript-rendered pages; the two-index requirement for "not found" | "Tier: 3 (no browser; continued at the user's choice) — lost: other indexes and original page text; values marked [processed]; 'not found' covers WebSearch only" |
+| 2 | Browser, WebSearch, WebFetch, shell | Several engines in one request (Brave and others you would not open one by one); the per-engine answered/missing record; the news category; one index fewer toward the "not found" rule | "Tier: 2 (SearXNG did not respond; continued at the user's choice) — lost: multi-engine results" |
+| 3 | WebSearch, WebFetch, shell | Every index besides WebSearch's, and with them many news publishers and platforms such as Naver, Reddit and Stack Overflow; identifier search on other indexes; page text for most sites (values become processed); JavaScript-rendered pages; the two-index requirement for "not found" | "Tier: 3 (no browser; continued at the user's choice) — lost: other indexes and original page text; values marked [processed]; 'not found' covers WebSearch only" |
 
 ## 4. Tier 2 procedure
 
 - Base search: the plain queries on Google in the browser. Add DuckDuckGo HTML as a second engine when the task fills a list, when "not found" is possible, or when Google blocks you.
 - Identifier queries: Google, then DuckDuckGo.
+- Past page 1 (SKILL.md §3): page 2 and the search without the sites already seen, both on Google; the news step needs SearXNG.
 - "Not found": WebSearch plus one browser engine meets the two-index rule; say that SearXNG was not available.
 - Pace engine sites the way SKILL.md §3 paces SearXNG; on a CAPTCHA switch engine or leave that engine unexplored, never solve it.
 - Everything else as in SKILL.md.
