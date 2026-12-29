@@ -85,9 +85,16 @@ Built-in browser (2026-11-14 to 15):
 ### 2026-12-27 (Claude app cloud session, linked to the desktop app)
 
 - WebSearch results were titles and addresses only, with no text.
-- `allowed_domains` refused some sites with an error; tistory and youtube were missing without one. None of the 82 links from 6 searches was on a refused site, and nothing in the results said so. The sites are listed in SKILL.md §4.
+- `allowed_domains` refused some sites with an error; tistory returned nothing without one. None of the 82 links from 6 searches was on a refused site, and nothing in the results said so. The sites are listed in SKILL.md §4.
 - `site:` searches on Google and SearXNG found pages on nine of those sites (2 to 20 each). Of the seven opened in the built-in browser, Reuters and Tistory opened, Yonhap, Chosun and the New York Times needed the user's own request, and Naver blogs and Reddit were blocked.
 - SearXNG's Google engine stopped after about eight `site:` queries in a row.
+
+### 2026-12-29 (why sites are missing from WebSearch)
+
+- A different index is not the only reason: at least Reuters, Stack Overflow and Tistory tell Anthropic's search crawler to stay out. Anthropic's help page says that disabling Claude-SearchBot keeps a site from being indexed (support.claude.com, article 8896518, read 2026-12-29).
+- robots.txt read the same day: Reuters allows named bots, Googlebot and OAI-SearchBot among them, and refuses all others; Stack Overflow refuses every bot; Tistory (checked on notice.tistory.com) refuses ClaudeBot, Claude-SearchBot and Claude-User by name.
+- The Korean newspapers, AP and BBC were not checked: the built-in browser opens them only at the user's request. That they block for the same reason is an inference.
+- YouTube is not refused. It appeared in none of 259 searches without a domain filter, but both searches limited to youtube.com returned 10 pages each, so its absence is a matter of ranking.
 
 ### 2026-12-27 and 12-28 (tests behind version 1.1.0)
 
