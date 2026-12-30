@@ -104,7 +104,7 @@ Built-in browser (2026-11-14 to 15):
 - Three searches without the first six hosts ran while SearXNG's Google engine was unresponsive: two brought nothing, the third still found the New York Times. One of the two, repeated on Google, showed two Tistory pages that page 1 had lacked.
 - Headlines of 10 articles from outlets that WebSearch leaves out, searched in WebSearch: 8 led to another outlet's report of the same event or a credited copy (Reuters text in The Star, AP text at PBS, Yonhap on Daum). The six of these that were opened all loaded. One exclusive had no other report, and one turned up only as a community repost, which does not count. Two more WebSearch links (AOL, ABC News) led to missing pages.
 
-### 2026-12-27 to 12-29 (tests behind version 1.1.0)
+### 2026-12-27 to 12-30 (tests behind version 1.1.0)
 
 Small tests on one model, mostly on made-up pages with known answers: evidence for these wordings, not a measure of the skill's general effect.
 
@@ -114,6 +114,10 @@ Small tests on one model, mostly on made-up pages with known answers: evidence f
 - Unattended runs without a browser: none searched before; all searched after, and the first line marked the answer as provisional.
 - Steps past page 1 against the earlier draft's list of 14 sites (2026-12-29). Seven questions written for this change, with the answer on page 2 or 3 or on a page the browser refused: found in 3 of 35 runs with the list, 34 of 35 with the steps, at 10.5 and 11.9 searches per run. Three questions whose answer sat on a listed site: 9 of 9 with both. Three questions that page 1 settles: 5.2 searches with both.
 - The place of a rule matters. The headline search for a refused news page, written as a paragraph of its own in SKILL.md §3, cut the runs that opened an archived copy of a changed or deleted page from 18 of 24 to 9 of 24; as one sentence in §6 it kept its effect and left them at 21 of 24.
+- Shops that moved a product page (2026-12-30). WebSearch kept the old address of one shop's product after the shop had changed it; the old address opened with a load error and the product was still on sale at a new one. The shop's own search and a Google `site:` search found it, a DuckDuckGo `site:` search did not, and the shop's search box appeared only after a click on the search bar. In a replay with made-up shops, the new page was found for 0 of 50 moved products before the "look once more on that shop" sentence and for 44 of 50 with it, at about the same number of searches (31 and 29 per run) and the same time (65 and 68 seconds). In the other 6 the old address was never opened. No answer called a discontinued product available, and no blocked shop was tried again.
+- On the live web the same sentence found moved pages at two shops in 4 of 4 runs, but in the widest searches the agent sometimes noted the error and did not look again: the shop that started the test was found in 1 of 11 runs, before and after the wording together.
+- Google pages 2 and 3 for a seller list: a small gain only (93% of the sellers named without the rule, 94% and 96% with two wordings of it, 9 replay runs each), and page numbers move (5 of 15 sellers on pages 1 to 3 changed within a day). Google asked for a sign-in from page 4, and showed a CAPTCHA after many searches in a short time.
+- One sentence again changed an unrelated rule: with "a block page, CAPTCHA, login wall or country block stays closed: do not try this there" at the end of the seller paragraph, archived copies of changed pages were used in 33 of 48 runs; without it 40 of 48, the same as before the paragraph. §6 already covers blocked pages.
 - Tested without a clear gain, so not added: a search budget per subagent, a line telling Claude to reopen the skill after compaction, a rule to check each citation again, and an archive.org route (the built-in browser opens it only at the user's request).
 
 ## C. Cases (2026-11-14 and 2026-11-15)

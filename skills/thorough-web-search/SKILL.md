@@ -108,6 +108,8 @@ Put **2–3 plain queries a user would type** into the first batch: the user's l
 2. **News only**: SearXNG's news category, `&categories=news`.
 3. **Without the sites already seen**: add `-site:<host>` for the first six hosts of page 1, on Google, or on SearXNG while its Google engine answers.
 
+**Sellers and other lists (tiers 1–2).** Page 1 never settles a list: shops that rank lower sell the same product. For the plain product-name query, read pages 2 and 3 on Google (`&start=10`, `&start=20`), then step 3; stop early when a page adds no new seller, or when Google asks for a sign-in or shows a CAPTCHA. When a shop's page opens without the product and its price (gone, moved, a load error, or only the site's menu), look for the product once more on that shop before setting it aside: its own search first (when a script finds no search box, click the search bar or icon on the page: some shops create the box only then), then `site:<host> <product name>` on Google. Shops change addresses and results keep the old ones (2026-12-30). Name every seller found in the answer, with its link: those opened with what the page says, those not opened or that failed to load in one line marked [excerpt]. End the answer with one line on how many new sellers each Google page added, and offer to go on without the sites already seen.
+
 ## 4. Diversify the queries
 
 **Every new query differs from all earlier ones in at least one axis;** rewording alone is not a new query.
