@@ -38,13 +38,14 @@ After the answer: on (a), check again; if it still fails, say what you saw and a
 | Tier | Available | Lost | Scope-block line (define in English, write in the user's language) |
 |---|---|---|---|
 | 1 | Browser, SearXNG, WebSearch, WebFetch, shell | — | "Tier: 1" |
-| 2 | Browser, WebSearch, WebFetch, shell | Several engines in one request (Brave and others you would not open one by one); the per-engine answered/missing record; one index fewer toward the "not found" rule | "Tier: 2 (SearXNG did not respond; continued at the user's choice) — lost: multi-engine results" |
-| 3 | WebSearch, WebFetch, shell | Every index besides WebSearch's; identifier search on other indexes; page text for most sites (values become processed); JavaScript-rendered pages; the two-index requirement for "not found" | "Tier: 3 (no browser; continued at the user's choice) — lost: other indexes and original page text; values marked [processed]; 'not found' covers WebSearch only" |
+| 2 | Browser, WebSearch, WebFetch, shell | Several engines in one request (Brave and others you would not open one by one); the per-engine answered/missing record; the news category; one index fewer toward the "not found" rule | "Tier: 2 (SearXNG did not respond; continued at the user's choice) — lost: multi-engine results" |
+| 3 | WebSearch, WebFetch, shell | Every index besides WebSearch's, and with them many news publishers and platforms such as Naver, Reddit and Stack Overflow; identifier search on other indexes; page text for most sites (values become processed); JavaScript-rendered pages; the two-index requirement for "not found" | "Tier: 3 (no browser; continued at the user's choice) — lost: other indexes and original page text; values marked [processed]; 'not found' covers WebSearch only" |
 
 ## 4. Tier 2 procedure
 
 - Base search: the plain queries on Google in the browser. Add DuckDuckGo HTML as a second engine when the task fills a list, when "not found" is possible, or when Google blocks you.
 - Identifier queries: Google, then DuckDuckGo.
+- Past page 1 (SKILL.md §3): page 2 and the search without the sites already seen, both on Google; the news step needs SearXNG.
 - "Not found": WebSearch plus one browser engine meets the two-index rule; say that SearXNG was not available.
 - Pace engine sites the way SKILL.md §3 paces SearXNG; on a CAPTCHA switch engine or leave that engine unexplored, never solve it.
 - Everything else as in SKILL.md.
@@ -57,7 +58,7 @@ The diagnostic toolkit in diagnosis.md becomes the main tool:
 2. Search official and specialist domains one per call in `allowed_domains`, with a path where needed.
 3. Switch language: the local language with the place name; the home language of the brand or institution (on 2026-11-15 an extended search in a brand's home language returned 10 addresses not seen before).
 4. Send 2–3 queries with different angles at once.
-5. Read pages with WebFetch extraction prompts (diagnosis.md section 7); continue with `offset`; mark values [processed]; check each key value once more in an independent source or excerpt.
+5. Read pages with WebFetch extraction prompts (diagnosis.md section 7); continue with `offset`; mark values [processed]; check each key value once more in an independent source.
 6. Use the shell for GitHub, raw files and package registries as usual; whole-page Markdown from documentation sites still counts as read.
 7. Climb the ladder in diagnosis.md, skipping the browser step.
 
@@ -66,7 +67,7 @@ State these limits in the scope block: "not found" covers WebSearch's index only
 ## 6. Partway failures and unattended runs
 
 - **Partway**: if a tool stops responding mid-task, stop searching and ask as in section 2, saying what has been done so far. A choice the user already made in this conversation covers the tools it named.
-- **Unattended** (a scheduled run, or nobody to answer): do not search on a lower tier. Report which tools did not respond and what you saw; the plan (sub-questions, decisive sources); the query list ready to run, grouped by index; what was done before the failure; then stop.
+- **Unattended** (a scheduled run, or nobody to answer): search on the tier that responds. The answer opens with the provisional line of SKILL.md §9, which names the missing tools and the queries to rerun; what only the missing tools could settle is reported as not confirmed.
 
 ## 7. Route commands
 

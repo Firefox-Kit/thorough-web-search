@@ -13,7 +13,7 @@ Choose the type once, in the plan. It sets the starting mode, the first moves an
 | One current value or simple fact | standard | If you know the official domain, put it alone in `allowed_domains`; read the value and its date on that page | Single answer |
 | Local or non-English information | standard | A local-language query with the place name, then the local official domain (with a path if needed) | Single answer, or list |
 | Prices and stock | extended (session instructions seen 2026-11-15 and 2026-12-10; untested) | Seller and maker pages; read the price with its as-of date | Single answer per item, with date read and route |
-| Finding sellers or stockists, candidates, tools, cases | extended for core queries | Product-name queries in several languages and both modes; identifier queries on other indexes; another engine's results page in the browser | List; for each seller, say whether the identifier was checked on its page |
+| Finding sellers or stockists, candidates, tools, cases | extended for core queries | Ask for the country or language first when neither is named and the list differs by it (SKILL.md §2); product-name queries in several languages and both modes; identifier queries on other indexes; Google pages 1 to 3 in the browser, and one more look on a shop whose page opens without the product (SKILL.md §3) | List; for each seller, say whether the identifier was checked on its page |
 | Recent events and announcements | extended | The announcing body's own text | Single answer; date read in the body |
 | Niche specifications | extended | The maker's manual and spec pages | Single answer, or "the maker does not publish it" |
 | Product reviews and recommendations | standard | Maker, test-lab and specialist-outlet domains, one per search; ranking pieces only for candidate names | List of candidates; per candidate, specs from the maker and judgments from an independent source |
@@ -59,10 +59,10 @@ Eight causes, often several at once.
 | "Near me" returns the wrong area | No location | Put the place in the query; ask the user if it is unknown |
 | Old articles and values mixed in, or dates unclear | Stale articles, caches, wrong date labels | Extended for recent matters; take dates from the page body, not page age or a year in the title |
 | Only rankings and buy links | Affiliate and SEO pieces on top | Search maker, test-lab and specialist domains one at a time; use ranking pieces only for candidate names |
-| No user experience or community views | Platforms behind a login, or not reached by search | Say so; use public forums and outlets that run their own tests; if the user is signed in to the platform in a browser, read that screen only with their consent |
-| One site never appears | It may block search bots | Do not assert the cause; use press releases or secondary sources; state the limit |
+| No user experience or community views | Platforms behind a login, or not reached by search | Take SKILL.md §3's page 2 and the search without the sites already seen (tiers 1–2); if they bring nothing, say so; use public forums and outlets that run their own tests; if the user is signed in to the platform in a browser, read that screen only with their consent |
+| One site never appears | It may block search bots | Do not assert the cause; take the steps past page 1 in SKILL.md §3, or, when the user named the site, search it with `site:` on Google or SearXNG (tiers 1–2); otherwise use press releases or secondary sources; state the limit |
 | A search call ends in an error | Both filters together, a refused domain, query length | Read the message and fix that cause; do not resend the call unchanged |
-| `site:` or quotes return unrelated results in WebSearch | Operators not applied | Restrict with `allowed_domains`; use quotes on Google or SearXNG instead; check the phrase in the result's own text |
+| `site:` or quotes return unrelated results in WebSearch | Operators not applied | Restrict with `allowed_domains`; use quotes on Google or SearXNG instead; open the page to check the phrase |
 | Repeated searches return the same results | Rewording only | Build the next query from new terms, proper nouns or model names in the latest results; change the language or the mode |
 | Answer-like values differ between sources | Another model's or item's value, guesses, old values | Check what each value refers to and its date, then look in the primary source; if it is not there, report "no confirmed value" |
 | A niche spec does not turn up | Weak coverage of rare queries, or an unpublished value | Extended to find the maker's manual and spec page; if the maker's documents omit the item, report it as unpublished |
@@ -71,7 +71,7 @@ Eight causes, often several at once.
 | Fetched content lacks figures or conditions | The fetch reply is a summary | Open the page in the browser (tiers 1–2); otherwise fetch again with an extraction prompt naming the items |
 | Later sections or tables are missing | A long page was cut | Continue from the offset in the coverage note; for `get_page_text`, raise `max_chars` or cut the page with `javascript_tool` |
 | Prices, stock or tables are empty or partial | JavaScript rendering or collapsed tabs | Read with `get_page_text` in the browser (tiers 1–2), opening the tab if needed; otherwise find a static source for the same information |
-| A fetch errors, or returns only a login screen | Often not knowable from the message | Record the message verbatim; move to another source; do not work around it |
+| A fetch errors, or returns only a login screen | Often not knowable from the message | Record the message verbatim; move to another source; do not work around it. If it names a temporary or shared limit, open the page once more before answering (SKILL.md §5) |
 | The user's own orders or internal documents are missing | Not on the public web | Connected connectors; otherwise name the connection needed |
 | SearXNG lists an engine as unresponsive | CAPTCHA, rate limit, access denied (DuckDuckGo and Wikidata, 2026-12-03 to 12-10) | Record it; that index was not seen; open the engine's own site in the browser later (same limits) or leave the branch unexplored |
 | SearXNG results with no host (`http:///go/v1/…`) | Brave-engine results arrive without a host (2026-12-03, 12-09, 12-10); no other field holds the address | Treat as leads; search a distinctive phrase from the snippet in quotes on Google and match the title (found the page once; the truncated title did not, 2026-12-10); several sites can share a phrase; never rebuild the address |
@@ -90,7 +90,7 @@ If no remedy is obvious, go down one step at a time, cheapest first.
 5. Search official and specialist domains one at a time in `allowed_domains`.
 6. Switch mode once, standard to extended or the reverse (they barely overlap, 2026-11-14).
 7. Send 2–3 queries with different angles at once.
-8. Other indexes: Google or DuckDuckGo in the browser, SearXNG (tiers 1–2; already part of the base search there, so aim them at the specific gap). Skip on tier 3.
+8. Other indexes: Google or DuckDuckGo in the browser, SearXNG (tiers 1–2; already part of the base search there, so aim them at the specific gap and go past page 1 as in SKILL.md §3). Skip on tier 3.
 9. If still short, stop and report what was and was not found.
 
 ## 7. WebFetch rules and prompts
@@ -99,7 +99,7 @@ If no remedy is obvious, go down one step at a time, cheapest first.
 - Ask for extraction, not a summary: name the sections, tables or items, ask for them verbatim with their section, and add "if it is not there, write 'none'". On 2026-11-14 a summary prompt returned prices for 6 of 16 products; a prompt to copy every table and figure verbatim, writing "none" if absent, returned all 16. Asked for a table outside the processed span, the tool answered "none" rather than inventing one (2026-11-14).
 - Treat the reply as processed. "Copy it verbatim" was honored in 3 of 7 calls; 3 were refused and came back summarized, restructured or translated, each saying so; 1 was "none" (2026-11-14). Check the start of the reply for such a statement, never put its wording in quotation marks as the original, and cite the address you called (one reply named a different address, 2026-11-14).
 - A partial-coverage note ("covers characters 0 to 100000 of this page's 304275 characters. Next offset: 100000.", 2026-11-14) means you read part of the page. Continue with that `offset` if what you need is missing; "none" under such a note means absent from that span only. If you did not read to the end, say so.
-- When a number or date must be confirmed from the page and a browser responds, read the visible text with `get_page_text` instead. If WebFetch and the browser disagree, give both values with the date and route (5 of 16 prices differed minutes apart, 2026-11-14). Without a browser, keep the value [processed] and check once more that it appears in another source or a search excerpt.
+- When a number or date must be confirmed from the page and a browser responds, read the visible text with `get_page_text` instead. If WebFetch and the browser disagree, give both values with the date and route (5 of 16 prices differed minutes apart, 2026-11-14). Without a browser, keep the value [processed] and check once more that it appears in another source.
 - If a fetch ends in an error, record the message verbatim and move to another source; if it gives no cause (INVALID_URL on a top-ranked result, 2026-11-14), do not write that the site blocked it. If the tool itself is unavailable (a five-hour usage-limit message, 2026-11-15), do not repeat the call; keep the values you could not confirm at excerpt level and say why in the scope block.
 - A raw-text address can still come back as an answer rather than the raw text (a `.rst.txt` file, 2026-11-14); only a reply that is plainly the page's whole Markdown counts as read (SKILL.md §6).
 
