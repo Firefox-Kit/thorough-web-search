@@ -9,7 +9,7 @@ A plugin for requests whose answer depends on web search results. It keeps Claud
 - It sets how widely to search and when to stop according to the type and size of the task, and varies queries by wording, language, scope, opposite direction, time, source, exact match and identifiers.
 - It writes queries in the user's language and in the language that carries authority for the topic, so it works with English and Korean requests alike.
 - When the first pages do not settle a question about news, a developer error or user experience, it looks past them on Google and SearXNG, because WebSearch leaves out many news sites and some large platforms without saying so.
-- When a list would differ by country or language (sellers, services, jobs, events) and the request names neither, it asks which to cover before searching.
+- When a list would differ by country or language (sellers, services, jobs, events, financial products, grants, medicines, public holidays) and the request names neither, it asks which to cover before searching. In tests it also asked before recommending a product to buy.
 - For lists of sellers and the like, it reads Google to page 3, looks for the product once more on a shop whose page opens without it, names the shops it could not open, and offers at the end to go on.
 - It checks whether the thing asked about has ended, moved or been replaced before answering.
 - It reads the original for claims that decide the conclusion, marks each key claim with one of four verification levels (read, excerpt, processed, unverified), and ends the answer with a search-scope block that also lists exceptions and items it found but left out.
